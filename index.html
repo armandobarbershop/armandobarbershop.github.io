@@ -9,6 +9,15 @@
 <meta name="theme-color" content="#D4AF37">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+/* ===== INICIO FIX NAVIDAD 1 - CSS ===== */
+.card{position:relative;overflow:visible;}
+.gorrito-navidad{position:absolute;top:-18px;left:50%;transform:translateX(-50%) rotate(-12deg);width:52px;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));}
+.guirnalda{ text-align:center; font-size:20px; letter-spacing:6px; margin:6px 0 0; }
+.feliz-navidad{ text-align:center; color:#D4AF37; font-size:12px; letter-spacing:4px; font-weight:700; margin:2px 0 10px; }
+#nieve{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;}
+.copo{position:absolute;top:-20px;color:#fff;opacity:.9;animation:caer linear infinite;}
+@keyframes caer{ to{ transform:translateY(110vh) rotate(360deg); } }
+/* ===== FIN FIX NAVIDAD 1 - CSS ===== */
 /* RESET */
 *{box-sizing:border-box}
 body,html{margin:0;padding:0;background:#0A1020;color:#ddd;font-family:'Poppins',Arial,sans-serif;}
@@ -127,6 +136,11 @@ button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 18px rgb
 
 <!-- LOADER PREMIUM -->
 <div id="loader">
+<!-- ===== INICIO FIX NAVIDAD 4 - GUIRNALDA Y FELIZ NATAL ===== -->
+<div id="nieve"></div>
+<div class="guirnalda">✨🎄✨🎄✨🎄✨</div>
+<div class="feliz-navidad">✦ FELIZ NATAL ✦</div>
+<!-- ===== FIN FIX NAVIDAD 4 - GUIRNALDA Y FELIZ NATAL ===== -->
   <div class="logo-text">ARMANDO</div>
   <div class="logo-text" style="margin-top:-10px">BARBER SHOP</div>
   <div class="logo-sub">BARBER SHOP</div>
@@ -143,9 +157,15 @@ button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 18px rgb
 <label>💈 Escolha o Barbeiro (pode escolher 2)</label>
 <div class="barbeiros">
 <div class="card" data-barbeiro="David" onclick="toggleBarbeiro('David',this)">
+<!-- ===== INICIO FIX NAVIDAD 2 - GORRITO DAVID ===== -->
+<img class="gorrito-navidad" src="https://i.imgur.com/6QeZ0Yp.png">
+<!-- ===== FIN FIX NAVIDAD 2 - GORRITO DAVID ===== -->
 <img src="https://i.imgur.com/QYKPKZ2.jpg"><span>David</span>
 </div>
 <div class="card" data-barbeiro="Armando" onclick="toggleBarbeiro('Armando',this)">
+<!-- ===== INICIO FIX NAVIDAD 3 - GORRITO ARMANDO ===== -->
+<img class="gorrito-navidad" src="https://i.imgur.com/6QeZ0Yp.png">
+<!-- ===== FIN FIX NAVIDAD 3 - GORRITO ARMANDO ===== -->
 <img src="https://i.imgur.com/JVUmj2q.jpg"><span>Armando</span>
 </div>
 </div>
@@ -447,6 +467,23 @@ window.addEventListener('beforeinstallprompt', (e)=>{
   e.preventDefault(); deferredPrompt=e;
   document.getElementById('btnInstalar').style.display='block';
 });
+/* ===== INICIO FIX NAVIDAD 5 - NIEVE ===== */
+(function(){
+  var nieve = document.getElementById('nieve');
+  if(!nieve) return;
+  for(var i=0;i<25;i++){
+    var c = document.createElement('div');
+    c.className = 'copo';
+    c.innerHTML = '❄';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.fontSize = (10 + Math.random()*14) + 'px';
+    c.style.animationDuration = (6 + Math.random()*6) + 's';
+    c.style.animationDelay = (Math.random()*6) + 's';
+    c.style.opacity = 0.4 + Math.random()*0.5;
+    nieve.appendChild(c);
+  }
+})();
+/* ===== FIN FIX NAVIDAD 5 - NIEVE ===== */
 document.getElementById('btnInstalar').addEventListener('click', async()=>{
   if(deferredPrompt){ deferredPrompt.prompt(); const {outcome}=await deferredPrompt.userChoice; if(outcome==='accepted') document.getElementById('btnInstalar').style.display='none'; deferredPrompt=null; }
 });
