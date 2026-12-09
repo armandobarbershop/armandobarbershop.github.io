@@ -23,6 +23,18 @@
 #nieve{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;}
 .copo{position:absolute;top:-20px;color:#fff;opacity:.9;animation:caer linear infinite;}
 @keyframes caer{ to{ transform:translateY(110vh) rotate(360deg); } }
+/* ===== INICIO FIX NAVIDAD 13 - LUCES DEL TITULO ===== */
+.luces-titulo{display:flex;justify-content:center;gap:10px;margin:4px 0 2px;}
+.luz{width:12px;height:12px;border-radius:50%;animation:piscar 1s infinite alternate;}
+.luz:nth-child(1){background:#FF2A2A;box-shadow:0 0 10px #FF2A2A;}
+.luz:nth-child(2){background:#FFD700;box-shadow:0 0 10px #FFD700;animation-delay:.2s;}
+.luz:nth-child(3){background:#2ECC71;box-shadow:0 0 10px #2ECC71;animation-delay:.4s;}
+.luz:nth-child(4){background:#FF2A2A;box-shadow:0 0 10px #FF2A2A;animation-delay:.6s;}
+.luz:nth-child(5){background:#FFD700;box-shadow:0 0 10px #FFD700;animation-delay:.8s;}
+.luz:nth-child(6){background:#2ECC71;box-shadow:0 0 10px #2ECC71;animation-delay:1s;}
+@keyframes piscar{from{opacity:.3;}to{opacity:1;transform:scale(1.2);}}
+.copo{font-size:18px !important;opacity:.9 !important;}
+/* ===== FIN FIX NAVIDAD 13 - LUCES DEL TITULO ===== */
 /* ===== FIN FIX NAVIDAD 1 - CSS ===== */
 /* RESET */
 *{box-sizing:border-box}
@@ -153,17 +165,13 @@ button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 18px rgb
   <div class="loader-bar"><span id="loaderProgress"></span></div>
   <div class="percent" id="loaderPercent">0%</div>
 </div>
-
+<!-- ===== INICIO FIX NAVIDAD 14 - LUCES ARRIBA DEL TITULO ===== -->
+<div class="luces-titulo"><span class="luz"></span><span class="luz"></span><span class="luz"></span><span class="luz"></span><span class="luz"></span><span class="luz"></span></div>
+<!-- ===== FIN FIX NAVIDAD 14 - LUCES ARRIBA DEL TITULO ===== -->
 <div class="titulo">ARMANDO BARBER SHOP</div>
-<!-- ===== INICIO FIX NAVIDAD 12 - BOLITAS DE ARBOLITO ===== -->
-<div style="text-align:center;margin:-4px 0 8px;line-height:1;">
-  <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#D32F2F;box-shadow:0 0 6px rgba(255,0,0,.6);margin:0 6px;position:relative;top:0;">.</span>
-  <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#D4AF37;box-shadow:0 0 6px rgba(212,175,55,.8);margin:0 6px;">.</span>
-  <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#2E9E5B;box-shadow:0 0 6px rgba(0,255,0,.5);margin:0 6px;">.</span>
-  <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#D32F2F;box-shadow:0 0 6px rgba(255,0,0,.6);margin:0 6px;">.</span>
-  <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#D4AF37;box-shadow:0 0 6px rgba(212,175,55,.8);margin:0 6px;">.</span>
-</div>
-<!-- ===== FIN FIX NAVIDAD 12 - BOLITAS DE ARBOLITO ===== -->
+<!-- ===== INICIO FIX NAVIDAD 14B - LUCES ABAJO DEL TITULO ===== -->
+<div class="luces-titulo"><span class="luz"></span><span class="luz"></span><span class="luz"></span><span class="luz"></span><span class="luz"></span><span class="luz"></span></div>
+<!-- ===== FIN FIX NAVIDAD 14B - LUCES ABAJO DEL TITULO ===== -->
 <p class="sub-horario">🕒 Segunda a Sexta: 8:30–11:00 | 13:00–19:00<br>Sábado: 8:00–11:30 | 13:00–17:00</p>
 
 <div id="form-container">
